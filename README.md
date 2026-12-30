@@ -19,11 +19,29 @@ A Claude Code skill that analyzes Apple Health export data as a **health detecti
 
 This skill does **not** work in regular chat mode (web Claude, ChatGPT, etc.). It needs to read local files and run scripts.
 
-## How to use
+## Try it with a coding agent
 
-1. Export your Apple Health data from iPhone and place `export.xml` somewhere accessible
-2. Open Claude Code in the directory containing your export
-3. Say: "Analyze my Apple Health data" — the skill will trigger automatically
+Open [SKILL.md](./SKILL.md) and give it to a coding agent with local file access and Python. Here is a setup check you can run before sharing an export.
+
+<details>
+<summary><strong>Copy this setup and verification prompt</strong></summary>
+
+```text
+Prepare https://github.com/HomuraTokido/apple-health-claude-skill for this workspace.
+Read SKILL.md. Reuse an existing checkout or clone it into the current directory.
+Make the skill available to this project using the current client’s project skill directory if it supports one. Preserve any existing skill with the same name and ask before replacing it. Otherwise give me the exact path to the file I can attach.
+Check Python 3 and install pandas and numpy in a project virtual environment if needed.
+Test with a small, synthetic HealthData XML fixture containing two Record elements with different sourceName values. Parse it locally and report the count and the two source names.
+Tell me how to invoke the skill in this client and whether discovery was verified. Do not open, request or upload any real health data.
+```
+
+</details>
+
+## Use your own export
+
+1. Unzip the Apple Health export locally and locate `export.xml`.
+2. Open the workspace where the skill is available. If your client does not discover skills, point it directly to `SKILL.md`.
+3. Ask a focused question, for example, “Using the Apple Health skill, count the records by source device for the last 30 days in this export. Show me the dates covered.”
 
 ## What gets analyzed
 

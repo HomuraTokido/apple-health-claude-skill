@@ -13,7 +13,7 @@ metadata:
   openclaw:
     requires:
       anyBins: [python3, python]
-    homepage: https://github.com/HomuraTokido/apple-health-analyzer
+    homepage: https://github.com/HomuraTokido/apple-health-claude-skill
     os: [macos, windows, linux]
 ---
 
